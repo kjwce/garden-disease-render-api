@@ -2,9 +2,7 @@ from datetime import datetime
 import numpy as np
 
 WINDOW_SIZE = 48
-MAX_GAP_SECONDS = 30 * 60
-FEATURE_NAMES = ["high_humidity_hours", "low_light_hours",
-                 "temperature_deviation_c", "closed_roof_humidity"]
+FEATURE_NAMES = ["high_humidity_hours", "low_light_hours", "temperature_deviation_c", "closed_roof_humidity"]
 
 
 def extract_features(logs):
@@ -26,8 +24,8 @@ def extract_features(logs):
     if not np.isfinite(values).all():
         raise ValueError("Sensor thiếu dữ liệu hoặc không hữu hạn")
     gaps = np.diff(t)
-    if np.any(gaps <= 0) or np.any(gaps > MAX_GAP_SECONDS):
-        raise ValueError("Timestamp trùng hoặc gap quá 30 giây")
+    if np.any(gaps <= 0):
+        raise ValueError("Timestamp trùng")
 
     temp, humid, light, roof = values.T
     if np.any((humid < 0) | (humid > 100)) or np.any(light < 0):
@@ -49,6 +47,4 @@ def extract_features(logs):
     if closed_weights.sum() > 0:
         closed_humid = np.average(humid[:-1], weights=closed_weights)
 
-    return np.array([continuous_hours(humid > 80),
-                     continuous_hours(light < 1000),
-                     abs(temp_avg-24), closed_humid])
+    return np.array([continuous_hours(humid > 80), continuous_hours(light < 1000), abs(temp_avg-24), closed_humid])
