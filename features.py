@@ -2,7 +2,7 @@ from datetime import datetime
 import numpy as np
 
 WINDOW_SIZE = 48
-MAX_GAP_SECONDS = 30  # Sensor dự kiến gửi mỗi 5 giây.
+MAX_GAP_SECONDS = 30 * 60
 FEATURE_NAMES = ["high_humidity_hours", "low_light_hours",
                  "temperature_deviation_c", "closed_roof_humidity"]
 
