@@ -2,7 +2,6 @@ import numpy as np
 
 
 class LogisticRegression:
-    """Logistic Regression cơ bản, tối ưu binary cross entropy."""
 
     @staticmethod
     def sigmoid(z):
