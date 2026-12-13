@@ -37,6 +37,5 @@ class LogisticRegression:
         return self.sigmoid(Xs @ self.w + self.b)
 
     def contributions(self, X):
-        # Đây là đóng góp vào logit, có thể âm; KHÔNG phải điểm /35 /15...
         X = np.asarray(X, dtype=float)
         return ((X - self.mean) / self.std) * self.w

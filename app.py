@@ -7,7 +7,7 @@ from features import extract_features, FEATURE_NAMES
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 
-# Chỉ nạp model tin cậy do train.py tạo; không train trong API.
+
 with Path(__file__).with_name("model.pkl").open("rb") as f:
     model = pickle.load(f)
 
