@@ -37,7 +37,5 @@ def predict():
         features=dict(zip(FEATURE_NAMES, x.tolist())),
         contributions=dict(zip(FEATURE_NAMES, contributions.tolist())),
         intercept=float(model.b),
-        logit=float(model.b + contributions.sum()),
-        contribution_unit="logit, không phải điểm /35 /15 /20 /30",
-        note="Model huấn luyện từ nhãn mô phỏng; chưa xác thực bệnh thực tế."
+        logit=float(model.b + contributions.sum())
     )
