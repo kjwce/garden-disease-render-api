@@ -53,10 +53,8 @@ def simulate_episode(rng, episode_id):
             rain |= (hours >= start) & (hours < start + duration)
 
     # Nhiễu kéo dài xuyên ngày, không reset mỗi nửa đêm.
-    temp = (base_temp + amplitude*np.sin((hours-9)/24*2*np.pi)
-            + ar1(rng, n, .95, .15) - 3*rain)
-    humid = np.clip(base_humid - 2.2*(temp-base_temp)
-                    + 12*rain + ar1(rng, n, .9, .6), 30, 100)
+    temp = (base_temp + amplitude*np.sin((hours-9)/24*2*np.pi) + ar1(rng, n, .95, .15) - 3*rain)
+    humid = np.clip(base_humid - 2.2*(temp-base_temp) + 12*rain + ar1(rng, n, .9, .6), 30, 100)
     daylight = np.clip(np.sin(((hours % 24)-6)/12*np.pi), 0, None)
     cloud = np.clip(sun_factor + ar1(rng, n, .9, .04), .1, 1)
     light = 11000 * daylight * cloud * np.where(rain, .2, 1)
@@ -81,10 +79,7 @@ def simulate_episode(rng, episode_id):
 def risk_score(X):
     """Chỉ dùng sinh nhãn mô phỏng; không dùng quyết định lúc predict."""
     h, light, deviation, closed_humid = X.T
-    return (35*np.clip(h/12, 0, 1)
-            + 15*np.clip(light/12, 0, 1)
-            + 20*np.exp(-(deviation/5)**2)
-            + 30*np.clip((closed_humid-60)/30, 0, 1))
+    return (35*np.clip(h/12, 0, 1) + 15*np.clip(light/12, 0, 1) + 20*np.exp(-(deviation/5)**2) + 30*np.clip((closed_humid-60)/30, 0, 1))
 
 
 def make_dataset(n=2000, seed=42):
